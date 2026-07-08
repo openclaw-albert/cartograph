@@ -20,6 +20,21 @@ Deliverable: an **official specification** (user stories + acceptance criteria,
 ADRs, flow dossiers, traceability matrix, gap & drift registers) trustworthy
 enough that a third party could re-specify the system from the document alone.
 
+## How it works
+
+The visual walkthrough below shows Cartograph's product model, current
+architecture, deterministic ingest path, and flow-tracing behavior. Editable
+SVG versions and the generator script live in
+[`docs/how-it-works/`](docs/how-it-works/).
+
+![Cartograph product overview](docs/how-it-works/01-product-overview.png)
+
+![Cartograph current architecture](docs/how-it-works/02-current-architecture.png)
+
+![Cartograph deterministic ingest pipeline](docs/how-it-works/03-deterministic-ingest-pipeline.png)
+
+![Cartograph flow tracing and gaps](docs/how-it-works/04-flow-tracing-and-gaps.png)
+
 ## Status
 
 M0 (skeleton + stores): Tauri 2 shell boots, SQLite graph store and durable

@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100" role="img" aria-labelledby="title desc">
+<title id="title">Deterministic Ingest Pipeline</title>
+<desc id="desc">The current engine builds Confirmed T0 graph facts first; unresolved identities become explicit Gap nodes.</desc>
+
+<defs>
+  <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5"
+          orient="auto" markerUnits="strokeWidth">
+    <path d="M2,2 L8,5 L2,8 Z" fill="#abc7ff"/>
+  </marker>
+  <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5"
+          orient="auto" markerUnits="strokeWidth">
+    <path d="M2,2 L8,5 L2,8 Z" fill="#8b919f"/>
+  </marker>
+  <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5"
+          orient="auto" markerUnits="strokeWidth">
+    <path d="M2,2 L8,5 L2,8 Z" fill="#27c93f"/>
+  </marker>
+  <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5"
+          orient="auto" markerUnits="strokeWidth">
+    <path d="M2,2 L8,5 L2,8 Z" fill="#eb5757"/>
+  </marker>
+  <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.30"/>
+  </filter>
+  <linearGradient id="header-grad" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0%" stop-color="#243246"/>
+    <stop offset="55%" stop-color="#202b2d"/>
+    <stop offset="100%" stop-color="#2d251f"/>
+  </linearGradient>
+  <style>
+    .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e5e2e1; }
+    .subtitle { font: 400 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #c1c6d5; }
+    .section { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #888888; letter-spacing: 1.6px; }
+    .card-title { font: 700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e5e2e1; }
+    .card-small-title { font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e5e2e1; }
+    .body { font: 400 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #c1c6d5; }
+    .body-small { font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #c1c6d5; }
+    .mono { font: 500 13px "SFMono-Regular", Menlo, Consolas, monospace; fill: #c1c6d5; }
+    .pill { font: 800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1.1px; }
+    .micro { font: 700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #888888; letter-spacing: 1.2px; }
+    .label { font: 700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #e5e2e1; }
+  </style>
+</defs>
+
+<rect width="1800" height="1100" fill="#131313"/>
+<path d="M0 0 H1800 V1100 H0 Z" fill="none" stroke="#252525" stroke-width="2"/>
+<g opacity="0.18" stroke="#333333" stroke-width="1"><line x1="0" y1="0" x2="0" y2="1100"/><line x1="80" y1="0" x2="80" y2="1100"/><line x1="160" y1="0" x2="160" y2="1100"/><line x1="240" y1="0" x2="240" y2="1100"/><line x1="320" y1="0" x2="320" y2="1100"/><line x1="400" y1="0" x2="400" y2="1100"/><line x1="480" y1="0" x2="480" y2="1100"/><line x1="560" y1="0" x2="560" y2="1100"/><line x1="640" y1="0" x2="640" y2="1100"/><line x1="720" y1="0" x2="720" y2="1100"/><line x1="800" y1="0" x2="800" y2="1100"/><line x1="880" y1="0" x2="880" y2="1100"/><line x1="960" y1="0" x2="960" y2="1100"/><line x1="1040" y1="0" x2="1040" y2="1100"/><line x1="1120" y1="0" x2="1120" y2="1100"/><line x1="1200" y1="0" x2="1200" y2="1100"/><line x1="1280" y1="0" x2="1280" y2="1100"/><line x1="1360" y1="0" x2="1360" y2="1100"/><line x1="1440" y1="0" x2="1440" y2="1100"/><line x1="1520" y1="0" x2="1520" y2="1100"/><line x1="1600" y1="0" x2="1600" y2="1100"/><line x1="1680" y1="0" x2="1680" y2="1100"/><line x1="1760" y1="0" x2="1760" y2="1100"/><line x1="0" y1="0" x2="1800" y2="0"/><line x1="0" y1="80" x2="1800" y2="80"/><line x1="0" y1="160" x2="1800" y2="160"/><line x1="0" y1="240" x2="1800" y2="240"/><line x1="0" y1="320" x2="1800" y2="320"/><line x1="0" y1="400" x2="1800" y2="400"/><line x1="0" y1="480" x2="1800" y2="480"/><line x1="0" y1="560" x2="1800" y2="560"/><line x1="0" y1="640" x2="1800" y2="640"/><line x1="0" y1="720" x2="1800" y2="720"/><line x1="0" y1="800" x2="1800" y2="800"/><line x1="0" y1="880" x2="1800" y2="880"/><line x1="0" y1="960" x2="1800" y2="960"/><line x1="0" y1="1040" x2="1800" y2="1040"/></g>
+<rect x="48" y="38" width="1704" height="96" rx="10" fill="url(#header-grad)" stroke="#414753" filter="url(#soft-shadow)"/>
+<text x="78" y="88" class="title">Deterministic Ingest Pipeline</text>
+<text x="78" y="116" class="subtitle">The current engine builds Confirmed T0 graph facts first; unresolved identities become explicit Gap nodes.</text>
+<text x="80.0" y="186.0" class="section" text-anchor="start">
+<tspan x="80.0" dy="0">REPOSITORY INTAKE</tspan>
+</text>
+<rect x="70.0" y="220.0" width="310.0" height="124.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="70.0" y="220.0" width="6" height="124.0" rx="3" fill="#abc7ff"/>
+<text x="92.0" y="254.0" class="card-small-title" text-anchor="start">
+<tspan x="92.0" dy="0">Input selector</tspan>
+</text>
+<text x="92.0" y="283.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">local path</tspan>
+</text>
+<text x="92.0" y="303.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">GitHub repo URL</tspan>
+</text>
+<text x="92.0" y="323.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">cartograph.system.toml</tspan>
+</text>
+<rect x="70.0" y="380.0" width="310.0" height="124.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="70.0" y="380.0" width="6" height="124.0" rx="3" fill="#27c93f"/>
+<text x="92.0" y="414.0" class="card-small-title" text-anchor="start">
+<tspan x="92.0" dy="0">Identity and auth</tspan>
+</text>
+<text x="92.0" y="443.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">GitHub App/PAT/gh token ladder</tspan>
+</text>
+<text x="92.0" y="463.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">real owner/name + commit SHA</tspan>
+</text>
+<text x="92.0" y="483.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">no partial clone on auth failure</tspan>
+</text>
+<rect x="70.0" y="540.0" width="310.0" height="124.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="70.0" y="540.0" width="6" height="124.0" rx="3" fill="#2d9cdb"/>
+<text x="92.0" y="574.0" class="card-small-title" text-anchor="start">
+<tspan x="92.0" dy="0">Layer hints</tspan>
+</text>
+<text x="92.0" y="603.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">infra / cloud</tspan>
+</text>
+<text x="92.0" y="623.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">server / events / client</tspan>
+</text>
+<text x="92.0" y="643.0" class="body-small" text-anchor="start">
+<tspan x="92.0" dy="0">empty means run everything</tspan>
+</text>
+<text x="485.0" y="186.0" class="section" text-anchor="start">
+<tspan x="485.0" dy="0">T0 EXTRACTORS</tspan>
+</text>
+<rect x="455.0" y="220.0" width="360.0" height="148.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="455.0" y="220.0" width="6" height="148.0" rx="3" fill="#27c93f"/>
+<text x="477.0" y="254.0" class="card-small-title" text-anchor="start">
+<tspan x="477.0" dy="0">TypeScript adapter</tspan>
+</text>
+<text x="477.0" y="283.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">tree-sitter parse</tspan>
+</text>
+<text x="477.0" y="303.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">File, Symbol, Endpoint, Screen facts</tspan>
+</text>
+<text x="477.0" y="323.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">IMPORTS, CALLS, HANDLES</tspan>
+</text>
+<text x="477.0" y="343.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">event sites and fetch sites</tspan>
+</text>
+<rect x="455.0" y="418.0" width="360.0" height="148.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="455.0" y="418.0" width="6" height="148.0" rx="3" fill="#ffb688"/>
+<text x="477.0" y="452.0" class="card-small-title" text-anchor="start">
+<tspan x="477.0" dy="0">Terraform/IaC adapter</tspan>
+</text>
+<text x="477.0" y="481.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">hcl-edit parser</tspan>
+</text>
+<text x="477.0" y="501.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">Resource DAG from interpolation refs</tspan>
+</text>
+<text x="477.0" y="521.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">DEPENDS_ON and REFERENCES</tspan>
+</text>
+<text x="477.0" y="541.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">AWS capability registry edges</tspan>
+</text>
+<rect x="455.0" y="616.0" width="360.0" height="132.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="455.0" y="616.0" width="6" height="132.0" rx="3" fill="#abc7ff"/>
+<text x="477.0" y="650.0" class="card-small-title" text-anchor="start">
+<tspan x="477.0" dy="0">Provenance on every fact</tspan>
+</text>
+<text x="477.0" y="679.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">tier: Deterministic</tspan>
+</text>
+<text x="477.0" y="699.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">confidence_tier: Confirmed</tspan>
+</text>
+<text x="477.0" y="719.0" class="body-small" text-anchor="start">
+<tspan x="477.0" dy="0">file/span/commit/evidence hash</tspan>
+</text>
+<text x="915.0" y="186.0" class="section" text-anchor="start">
+<tspan x="915.0" dy="0">STITCHERS</tspan>
+</text>
+<rect x="890.0" y="220.0" width="380.0" height="132.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="890.0" y="220.0" width="6" height="132.0" rx="3" fill="#2d9cdb"/>
+<text x="912.0" y="254.0" class="card-small-title" text-anchor="start">
+<tspan x="912.0" dy="0">ConfigIndex</tspan>
+</text>
+<text x="912.0" y="283.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">.env and .env.* scan</tspan>
+</text>
+<text x="912.0" y="303.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">manifest env overrides</tspan>
+</text>
+<text x="912.0" y="323.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">first definition wins deterministically</tspan>
+</text>
+<rect x="890.0" y="392.0" width="380.0" height="150.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="890.0" y="392.0" width="6" height="150.0" rx="3" fill="#d6bcff"/>
+<text x="912.0" y="426.0" class="card-small-title" text-anchor="start">
+<tspan x="912.0" dy="0">Channel resolver</tspan>
+</text>
+<text x="912.0" y="455.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">literal identity -&gt; Channel</tspan>
+</text>
+<text x="912.0" y="475.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">env identity -&gt; Channel via config</tspan>
+</text>
+<text x="912.0" y="495.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">computed/missing -&gt; Gap</tspan>
+</text>
+<text x="912.0" y="515.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">PUBLISHES and SUBSCRIBES edges</tspan>
+</text>
+<rect x="890.0" y="582.0" width="380.0" height="150.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="890.0" y="582.0" width="6" height="150.0" rx="3" fill="#27c93f"/>
+<text x="912.0" y="616.0" class="card-small-title" text-anchor="start">
+<tspan x="912.0" dy="0">Fetch resolver</tspan>
+</text>
+<text x="912.0" y="645.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">literal/env URL -&gt; route match</tspan>
+</text>
+<text x="912.0" y="665.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">method + path matches one endpoint</tspan>
+</text>
+<text x="912.0" y="685.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">computed/no/ambiguous match -&gt; Gap</tspan>
+</text>
+<text x="912.0" y="705.0" class="body-small" text-anchor="start">
+<tspan x="912.0" dy="0">FETCHES edges</tspan>
+</text>
+<text x="1380.0" y="186.0" class="section" text-anchor="start">
+<tspan x="1380.0" dy="0">GRAPH AND OUTPUT</tspan>
+</text>
+<rect x="1380.0" y="220.0" width="330.0" height="128.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="1380.0" y="220.0" width="6" height="128.0" rx="3" fill="#f2c94c"/>
+<text x="1402.0" y="254.0" class="card-small-title" text-anchor="start">
+<tspan x="1402.0" dy="0">Close over endpoints</tspan>
+</text>
+<text x="1402.0" y="283.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">placeholder nodes for unresolved</tspan>
+<tspan x="1402.0" dy="17">graph endpoints</tspan>
+</text>
+<text x="1402.0" y="320.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">foreign keys stay valid</tspan>
+</text>
+<rect x="1380.0" y="388.0" width="330.0" height="128.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="1380.0" y="388.0" width="6" height="128.0" rx="3" fill="#abc7ff"/>
+<text x="1402.0" y="422.0" class="card-small-title" text-anchor="start">
+<tspan x="1402.0" dy="0">SQLite GraphStore</tspan>
+</text>
+<text x="1402.0" y="451.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">Repo node</tspan>
+</text>
+<text x="1402.0" y="471.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">upsert nodes and edges</tspan>
+</text>
+<text x="1402.0" y="491.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">recursive reachability queries</tspan>
+</text>
+<rect x="1380.0" y="556.0" width="330.0" height="128.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="1380.0" y="556.0" width="6" height="128.0" rx="3" fill="#2d9cdb"/>
+<text x="1402.0" y="590.0" class="card-small-title" text-anchor="start">
+<tspan x="1402.0" dy="0">Spec compiler</tspan>
+</text>
+<text x="1402.0" y="619.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">resource/topology Mermaid</tspan>
+</text>
+<text x="1402.0" y="639.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">flow dossier Markdown</tspan>
+</text>
+<text x="1402.0" y="659.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">flow list JSON for UI</tspan>
+</text>
+<rect x="1380.0" y="724.0" width="330.0" height="128.0" rx="10" fill="#201f1f" stroke="#3d4550" stroke-width="1" opacity="1.0"/>
+<rect x="1380.0" y="724.0" width="6" height="128.0" rx="3" fill="#27c93f"/>
+<text x="1402.0" y="758.0" class="card-small-title" text-anchor="start">
+<tspan x="1402.0" dy="0">User-facing surfaces</tspan>
+</text>
+<text x="1402.0" y="787.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">Dashboard cards</tspan>
+</text>
+<text x="1402.0" y="807.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">Atlas/Topology</tspan>
+</text>
+<text x="1402.0" y="827.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">Flow Inspector</tspan>
+</text>
+<text x="1402.0" y="847.0" class="body-small" text-anchor="start">
+<tspan x="1402.0" dy="0">Evidence Panel</tspan>
+</text>
+<line x1="382.0" y1="282.0" x2="452.0" y2="282.0" stroke="#abc7ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+<rect x="388.2" y="258.0" width="57.6" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="417.0" y="276.0" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="417.0" dy="0">path</tspan>
+</text>
+<line x1="382.0" y1="442.0" x2="452.0" y2="492.0" stroke="#abc7ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+<rect x="383.5" y="443.0" width="67.0" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="417.0" y="461.0" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="417.0" dy="0">repos</tspan>
+</text>
+<line x1="382.0" y1="602.0" x2="452.0" y2="642.0" stroke="#abc7ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+<rect x="383.5" y="598.0" width="67.0" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="417.0" y="616.0" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="417.0" dy="0">hints</tspan>
+</text>
+<line x1="818.0" y1="295.0" x2="887.0" y2="286.0" stroke="#27c93f" stroke-width="3" marker-end="url(#arrow-green)"/>
+<rect x="819.0" y="266.5" width="67.0" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="852.5" y="284.5" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="852.5" dy="0">sites</tspan>
+</text>
+<line x1="818.0" y1="492.0" x2="887.0" y2="468.0" stroke="#27c93f" stroke-width="3" marker-end="url(#arrow-green)"/>
+<rect x="800.2" y="456.0" width="104.6" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="852.5" y="474.0" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="852.5" dy="0">resources</tspan>
+</text>
+<line x1="818.0" y1="682.0" x2="887.0" y2="657.0" stroke="#27c93f" stroke-width="3" marker-end="url(#arrow-green)"/>
+<rect x="823.7" y="645.5" width="57.6" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="852.5" y="663.5" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="852.5" dy="0">prov</tspan>
+</text>
+<line x1="1274.0" y1="462.0" x2="1377.0" y2="284.0" stroke="#abc7ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+<rect x="1292.0" y="349.0" width="67.0" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="1325.5" y="367.0" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="1325.5" dy="0">facts</tspan>
+</text>
+<line x1="1274.0" y1="657.0" x2="1377.0" y2="452.0" stroke="#abc7ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+<rect x="1292.0" y="530.5" width="67.0" height="25.0" rx="4" fill="#131313" stroke="#333333" stroke-width="1" opacity="1.0"/>
+<text x="1325.5" y="548.5" class="micro" text-anchor="middle" fill="#c1c6d5">
+<tspan x="1325.5" dy="0">facts</tspan>
+</text>
+<line x1="1545.0" y1="350.0" x2="1545.0" y2="385.0" stroke="#c1c6d5" stroke-width="3" marker-end="url(#arrow-muted)"/>
+<line x1="1545.0" y1="518.0" x2="1545.0" y2="553.0" stroke="#c1c6d5" stroke-width="3" marker-end="url(#arrow-muted)"/>
+<line x1="1545.0" y1="686.0" x2="1545.0" y2="721.0" stroke="#c1c6d5" stroke-width="3" marker-end="url(#arrow-muted)"/>
+<rect x="430.0" y="862.0" width="840.0" height="98.0" rx="10" fill="#151515" stroke="#eb5757" stroke-width="1" stroke-dasharray="10 8" opacity="1.0"/>
+<text x="456.0" y="897.0" class="card-small-title" text-anchor="start" fill="#eb5757">
+<tspan x="456.0" dy="0">Gap rule</tspan>
+</text>
+<text x="456.0" y="926.0" class="body-small" text-anchor="start">
+<tspan x="456.0" dy="0">When T0 cannot establish a channel or fetch target, Cartograph records the failed hop as a Gap with</tspan>
+<tspan x="456.0" dy="20">reason and attempted tiers. It does not invent a relationship.</tspan>
+</text>
+</svg>
